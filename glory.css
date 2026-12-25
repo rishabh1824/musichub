@@ -177,3 +177,239 @@
     color: black;
     cursor: pointer;
 }
+ .master_play {
+    width: 100%;
+    height: 80px; /* Fixed height */
+    background-color: #5A4FCF;
+    box-shadow: 5px 0px 2px #090f1f;
+    position: fixed; /* Fix at the bottom */
+    bottom: 0; /* Stick to the bottom */
+    left: 0; 
+    z-index: 1000; 
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+ .master_play{
+    display: flex;
+    align-items: center;
+    padding: 0px 20px ;
+}
+ .master_play .wave{
+    width: 30px;
+    height: 30px;
+    /* border: 1px solid white; */
+    padding-bottom: 5px;
+    display: flex;
+    align-items: flex-end;
+    margin-right: 10px;
+}
+ .master_play .wave .wave1{
+    width: 3px;
+    height: 10px;
+    background: #ffce1b;
+    margin-right: 3px;
+    border-radius: 10px 10px 0px 0px;
+    animation: unset ;
+}
+ .master_play .wave .wave1:nth-child(2){
+    height: 13px;
+    margin-right: 3.5px;
+    animation-delay: .4s;
+}
+ .master_play .wave .wave1:nth-child(3){
+    height: 8px;
+    animation-delay: 0.8s;
+}
+/* javascript classes */
+ .master_play .active1 .wave1{
+    animation: wave .5s linear infinite;
+}
+ .master_play .active1 .wave1:nth-child(2){
+
+    animation-delay: .4s;
+}
+ .master_play .active1 .wave1:nth-child(3){
+    animation-delay: 0.8s;
+}
+@keyframes wave{
+    0%{
+        height: 10px;
+    }
+    50%{
+        height: 15px;
+    }
+    100%{
+        height: 10px;
+    }
+}
+ .master_play img{
+    width: 35px;
+    height: 35px;
+}
+ .master_play h5{
+    width: 130px;
+    margin-left: 15px;
+    color: white;
+    line-height: 17px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    transition: 4s ease-in-out;
+}
+ .master_play h5:hover{
+    /* transform: translateX(-200px); Adjust value based on content length */
+    overflow: visible;
+    white-space: wrap;
+    color: grey;
+    cursor: pointer;
+}
+ .master_play h5 .subtitle{
+    font-size: 11px;
+    color: black;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+ .master_play .icons{
+    font-size: 20px;
+    color: white;
+    margin: 0px 20px 0px 40px;
+    outline: none;
+    display: flex;
+    align-items: center;
+}
+ .master_play .icons .bi{
+    cursor: pointer;
+    outline: none;
+}
+ .master_play .icons .shuffle{
+    font-size: 17px;
+    margin-right: 10px;
+    width: 17.5px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+ .master_play .icons #download_music{
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+ .master_play .icons .bi:nth-child(3){
+    border: 1px rgb(105, 105, 105, .1);
+    border-radius: 50%;
+    padding: 1px 5px 0px 7px;
+    margin: 0px 5px;
+}
+ .master_play span{
+    color: white;
+    width: 32px;
+    font-size: 11px;
+    font-weight: 400;
+}
+ .master_play #start{
+    margin: 0px 0px 0px 20px;
+}
+ .master_play .seekbar{
+    position: relative;
+    width: 44%;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.1);
+    margin: 0px 15px 0px 10px;
+}
+ .master_play .seekbar .bar2{
+    position: relative;
+    background: black;
+    width: 0%;
+    height: 100%;
+    top: 0;
+    transition: 1s linear ;
+}
+ .master_play .seekbar .dot{
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: black;
+    border-radius: 50%;
+    left: 0%;
+    top: -1.5px;
+    transition: 1s linear;
+}
+ .master_play .seekbar .dot::before{
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border: 1px solid black;
+    border-radius: 50%;
+    left: -7px;
+    top: -6.5px;
+    box-shadow: inset 0px 0px 3px black;
+}
+ .master_play .seekbar input{
+    position: absolute;
+    width: 100%;
+    top: -7px;
+    left: 0;
+    cursor: pointer;
+    z-index: 99999;
+    opacity: 0  ;
+}
+ .master_play .vol{
+    position: relative;
+    width: 100px;
+    height: 2px;
+    background: rgba(0, 0, 0, 0.1);
+    margin-left: 50px;
+}
+ .master_play .vol .bi{
+    position: absolute;
+    color: white;
+    font-size: 25px;
+    top: -17px;
+    left: -30px;
+}
+.master_play .vol input{
+    position: absolute;
+    width: 100%;
+    top: -10px;
+    left: 0;
+    cursor: pointer;
+    z-index: 99999;
+    opacity: .0;
+}
+.master_play .vol .volumebar{
+    position: ab;
+    background-color: black;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    transition: 1s linear;
+}
+.master_play .vol .dot{
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: black;
+    border-radius: 50%;
+    left: 100%;
+    top: -1.5px;
+    transition: 1s linear;  
+}
+
+.master_play .vol .dot::before{
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border: 1px solid black;
+    border-radius: 50%;
+    left: -7px;
+    top: -6.5px;
+    box-shadow: inset 0px 0px 3px black;    
+}
