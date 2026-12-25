@@ -1,0 +1,7 @@
+{
+    "require": {
+        "google/apiclient": "2.15",
+        "google/auth": "1.28",
+        "google/apiclient-services": "^0.403.0"
+    }
+}
