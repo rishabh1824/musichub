@@ -1,7 +1,10 @@
 <?php
 session_start();
-if(!isset($_SESSION['email'])) {
-    header("Location: login.html"); // Redirect to login if not authenticated
+$profileImg = !empty($_SESSION['picture']) ? $_SESSION['picture'] : 'images/R-modified.png';
+$email = $_SESSION['email'] ?? 'Unknown User';
+$name = $_SESSION['name'] ?? explode('@', $email)[0]; // fallback if name missing
+if (!isset($_SESSION['user_id'])) {
+    header("Location: index.php");
     exit();
 }
 ?>
@@ -11,7 +14,7 @@ if(!isset($_SESSION['email'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spotify clone</title>
+    <title>Music Hub</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
@@ -22,13 +25,22 @@ if(!isset($_SESSION['email'])) {
             <h1>MUSIC HUB</h1>
             <div class="playlist">
                 <h4 class="active"><span></span><i class="bi bi-music-note-beamed"></i>Playlist</h4>
-                <h4><span></span><i class="bi bi-music-note-beamed"></i>Recently Played</h4>
-                <h4><span></span><i class="bi bi-music-note-beamed"></i>Recommended</h4>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h4 onclick="showRecentlyPlayedPanel()" style="cursor:pointer; margin: 0;">
+                    <span></span><i class="bi bi-clock-history"></i> Recently Played
+                </h4>
+                <button class="close-btn" onclick="hideRecentlyPlayedPanel()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
+                </div>
+
+
+                <h4 onclick="showStatsPanel()" style="cursor:pointer">
+                    <span></span><i class="bi bi-bar-chart-line"></i> Listening Stats
+                </h4>
             </div>
             <div class="menu_song">
                     <li class="songItem">
                         <span>01</span>
-                        <img src="images\01.jpg" alt="">
+                        <img src="images\1.jpg" alt="">
                         <h5>Tum Hi Ho <br> 
                             <div class="subtitle">Arijit Singh</div>
                         </h5>
@@ -36,7 +48,7 @@ if(!isset($_SESSION['email'])) {
                     </li>
                     <li class="songItem">
                         <span>02</span>
-                        <img src="images/02.jpg" alt="">
+                        <img src="images/2.jpg" alt="">
                         <h5>
                             Chikni Chameli
                              <br> 
@@ -46,7 +58,7 @@ if(!isset($_SESSION['email'])) {
                     </li>
                     <li class="songItem">
                         <span>03</span>
-                        <img src="images\03.jpg" alt="">
+                        <img src="images\3.jpg" alt="">
                         <h5>Alone <br> 
                             <div class="subtitle">Alan Walker</div>
                         </h5>
@@ -54,7 +66,7 @@ if(!isset($_SESSION['email'])) {
                     </li>
                     <li class="songItem">
                         <span>04</span>
-                        <img src="images\04.jpg" alt="">
+                        <img src="images\4.jpg" alt="">
                         <h5>Shape of You <br> 
                             <div class="subtitle">Ed Sheeran</div>
                         </h5>
@@ -62,7 +74,7 @@ if(!isset($_SESSION['email'])) {
                     </li>
                     <li class="songItem">
                         <span>05</span>
-                        <img src="images\05.jpg" alt="">
+                        <img src="images\5.jpg" alt="">
                         <h5>Millionaire <br> 
                             <div class="subtitle">Yo Yo Honey Singh</div>
                         </h5>
@@ -70,7 +82,7 @@ if(!isset($_SESSION['email'])) {
                     </li>
                     <li class="songItem">
                         <span>06</span>
-                        <img src="images/06.jpg" alt="">
+                        <img src="images/6.jpg" alt="">
                         <h5>O Maahi<br> 
                             <div class="subtitle">Pritam, Arijit Singh, Irshad Kamil</div>
                         </h5>
@@ -78,7 +90,7 @@ if(!isset($_SESSION['email'])) {
                     </li>
                     <li class="songItem">
                         <span>07</span>
-                        <img src="images/07.jpg" alt="">
+                        <img src="images/7.jpg" alt="">
                         <h5>Dilliwaali Girlfriend <br> 
                             <div class="subtitle">Sunidhi Chauhan,Pritam,Arijit Singh</div>
                         </h5>
@@ -86,7 +98,7 @@ if(!isset($_SESSION['email'])) {
                     </li>
                     <li class="songItem">
                         <span>08</span>
-                        <img src="images/08.jpg" alt="">
+                        <img src="images/8.jpg" alt="">
                         <h5>Chaleya <br> 
                             <div class="subtitle">Anirudh Ravichander, Arijit Singh, Shilpa Rao</div>
                         </h5>
@@ -94,7 +106,7 @@ if(!isset($_SESSION['email'])) {
                     </li>
                     <li class="songItem">
                         <span>09</span>
-                        <img src="images/09.jpg" alt="">
+                        <img src="images/9.jpg" alt="">
                         <h5>Sajna Ve Sajna<br> 
                             <div class="subtitle">Sunidhi Chauhan,Divya Kumar</div>
                         </h5>
@@ -140,11 +152,12 @@ if(!isset($_SESSION['email'])) {
                 <ul>
                     <li>EXPLORE <span></span></li>
                     <li>MY LIBRARY</li>
-                    <li>TUNE IN</li>
+                    <li id="recommendBtn" onclick="showRecommendations()">Recommendation</li>   
                 </ul>
                 <div class="search">
-                    <i class="bi bi-search"></i>
-                    <input type="text" placeholder="Search Music">
+                     <i class="bi bi-search"></i>
+                     <input type="text" placeholder="Search Music">
+                     
                     <div class="search_result">
                         <a href="" class="card">
                             <img src="images/03.jpg" alt="">
@@ -161,10 +174,19 @@ if(!isset($_SESSION['email'])) {
                         
                     </div>
                 </div>
-                <audio id="audioPlayer" ></audio>
-                <div class="user">
-                    <img src="images\R-modified.png" alt="">
-                </div>
+                <!-- somewhere in your HTML -->
+            <audio id="audio" preload="metadata"></audio>
+
+            <div class="user-dropdown" onclick="toggleDropdown()" tabindex="0" aria-label="User menu">
+  <img src="<?= htmlspecialchars($profileImg) ?>" alt="Profile Image" class="user-img" onerror="this.src='images/R-modified.png'">
+  
+  <div class="dropdown-content" id="dropdownBox">
+    <p class="user-name"><?= htmlspecialchars($name) ?></p>
+    <p class="user-email"><?= htmlspecialchars($email) ?></p>
+    <a href="logout.php" class="logout-btn">Logout</a>
+  </div>
+</div>
+
             </nav>
             <div class="content">
                 <h1>Shreya Ghoshal - Angaaron</h1>
@@ -409,7 +431,7 @@ if(!isset($_SESSION['email'])) {
                                 <div class="img_play">
                                     
                                 <img src="images/tum hi ho.jpg" alt="">
-                                <i class="bi playListPlay bi-play-circle-fill" id="2"></i>
+                                <i class="bi ListPlay bi-play-circle-fill" id=""></i>
                                 
                                 </div>
                                 <div class="h6">
@@ -461,6 +483,52 @@ if(!isset($_SESSION['email'])) {
 
             </div>
         </div>
+    <div id="statsPanel" class="stats-modal hidden">
+    <div class="stats-content">
+        <button class="close-btn" onclick="hideStatsPanel()">×</button>
+        <h2>🎷 Your Listening Stats</h2>
+        <div id="statsLoading">Loading...</div>
+        <div id="statsData" style="display:none">
+        
+        <h3>🎵 Most Played Songs</h3>
+        <ul id="songStatsList"></ul>
+
+        <h3>🔥 Genre Heatmap</h3>
+        <ul id="genreStatsList"></ul>
+
+        <h3>⏱ Total Listening Sessions</h3>
+        <p id="totalSessions"></p>
+        </div>
+    </div>
+    </div>
+    <div id="recentlyPlayedPanel" class="stats-modal hidden">
+    <div class="stats-content">
+        <button class="close-btn" onclick="hideRecentlyPlayedPanel()">×</button>
+        <h2>🕘 Recently Played</h2>
+        <div id="recentLoading">Loading...</div>
+        <ul id="recentList" style="display:none"></ul>
+    </div>
+    </div>
+    <div id="modalBackdrop" class="modal-backdrop"></div>
+    <div id="recommendationsPanel" class="stats-modal hidden">
+        <div class="stats-content">
+            <button class="close-btn" onclick="hideRecommendations()">×</button>
+            <h2>🎧 Recommended for You</h2>
+            <div id="recommendLoading">Loading...</div>
+            <ul id="recommendList" style="display: none;"></ul>
+        </div>
+    </div>
+        <div class="artist-popup hidden" id="artistPopup">
+    <div class="popup-header">
+        <h5 id="artistName"></h5>
+        <i class="bi bi-x" id="closePopup"></i>
+    </div>
+    <ul id="artistSongsList"></ul>
+    </div>
+
+
+
+
     </header>
 
 
